@@ -7219,6 +7219,19 @@ export const generatedCommands: GeneratedCommand[] = [
 		]
 	},
 	{
+		"name": "usage:get",
+		"group": "usage",
+		"action": "get",
+		"summary": "Get plan usage",
+		"description": "Plan, post usage this month, connected accounts and any first-month discount. Call before a batch of posts on the Free plan. Counts are account-wide, so a key limited to some profiles sees the same totals.",
+		"method": "GET",
+		"pathTemplate": "/v1/usage",
+		"positionals": [],
+		"flags": [],
+		"bodyMode": null,
+		"bodyKeys": []
+	},
+	{
 		"name": "webhooks:create",
 		"group": "webhooks",
 		"action": "create",
