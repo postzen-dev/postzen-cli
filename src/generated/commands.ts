@@ -4090,7 +4090,7 @@ export const generatedCommands: GeneratedCommand[] = [
 			},
 			{
 				"name": "postId",
-				"description": "",
+				"description": "Use the final segment of the Google local post resource name.",
 				"schema": {
 					"type": "string"
 				}
@@ -4535,7 +4535,7 @@ export const generatedCommands: GeneratedCommand[] = [
 			},
 			{
 				"name": "postId",
-				"description": "",
+				"description": "Use the final segment of the Google local post resource name.",
 				"schema": {
 					"type": "string"
 				}
@@ -6349,7 +6349,7 @@ export const generatedCommands: GeneratedCommand[] = [
 			},
 			{
 				"name": "postId",
-				"description": "",
+				"description": "Use the final segment of the Google local post resource name.",
 				"schema": {
 					"type": "string"
 				}
