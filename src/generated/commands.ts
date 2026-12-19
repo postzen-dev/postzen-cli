@@ -144,7 +144,8 @@ export const generatedCommands: GeneratedCommand[] = [
 						"threads",
 						"pinterest",
 						"bluesky",
-						"telegram"
+						"telegram",
+						"googlebusiness"
 					]
 				},
 				"description": "Filter accounts by platform. `twitter` is accepted as an alias for `x`."
@@ -268,7 +269,8 @@ export const generatedCommands: GeneratedCommand[] = [
 								"threads",
 								"pinterest",
 								"bluesky",
-								"telegram"
+								"telegram",
+								"googlebusiness"
 							]
 						},
 						{
@@ -502,7 +504,8 @@ export const generatedCommands: GeneratedCommand[] = [
 						"threads",
 						"pinterest",
 						"bluesky",
-						"telegram"
+						"telegram",
+						"googlebusiness"
 					]
 				},
 				"description": "Filter by platform."
@@ -570,7 +573,8 @@ export const generatedCommands: GeneratedCommand[] = [
 						"threads",
 						"pinterest",
 						"bluesky",
-						"telegram"
+						"telegram",
+						"googlebusiness"
 					]
 				},
 				"description": "Filter by platform."
@@ -2473,7 +2477,8 @@ export const generatedCommands: GeneratedCommand[] = [
 						"threads",
 						"pinterest",
 						"bluesky",
-						"telegram"
+						"telegram",
+						"googlebusiness"
 					]
 				}
 			}
@@ -2542,7 +2547,8 @@ export const generatedCommands: GeneratedCommand[] = [
 						"threads",
 						"pinterest",
 						"bluesky",
-						"telegram"
+						"telegram",
+						"googlebusiness"
 					]
 				}
 			}
@@ -2575,6 +2581,15 @@ export const generatedCommands: GeneratedCommand[] = [
 					"format": "uri"
 				},
 				"description": "Custom URL PostZen redirects to after the connection completes."
+			},
+			{
+				"name": "headless",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "boolean"
+				},
+				"description": "Google Business Profile only. Return a ten-minute pendingDataToken to redirectUrl for location selection."
 			}
 		],
 		"bodyMode": null,
@@ -3025,7 +3040,8 @@ export const generatedCommands: GeneratedCommand[] = [
 						"threads",
 						"pinterest",
 						"bluesky",
-						"telegram"
+						"telegram",
+						"googlebusiness"
 					]
 				},
 				"description": "Optional assertion of the account platform. Must equal account.platform; requires accountId and platformIdentifier."
@@ -3199,7 +3215,8 @@ export const generatedCommands: GeneratedCommand[] = [
 						"threads",
 						"pinterest",
 						"bluesky",
-						"telegram"
+						"telegram",
+						"googlebusiness"
 					]
 				},
 				"description": "PostZen platform. Always resolved from the connected account."
@@ -3441,6 +3458,3227 @@ export const generatedCommands: GeneratedCommand[] = [
 			"isBlocked",
 			"notes",
 			"customFields"
+		]
+	},
+	{
+		"name": "google-business-profile:assign-google-business-location",
+		"group": "google-business-profile",
+		"action": "assign-google-business-location",
+		"summary": "Assign Google Business Location",
+		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location. Confirm changes with the business owner before submitting.",
+		"method": "POST",
+		"pathTemplate": "/v1/accounts/{accountId}/gmb-locations/assign",
+		"positionals": [
+			{
+				"name": "accountId",
+				"description": "",
+				"schema": {
+					"type": "string"
+				}
+			}
+		],
+		"flags": [
+			{
+				"name": "profileId",
+				"in": "body",
+				"required": true,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "selectedLocationId",
+				"in": "body",
+				"required": true,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "googleAccountId",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			}
+		],
+		"bodyMode": "flat",
+		"bodyKeys": [
+			"profileId",
+			"selectedLocationId",
+			"googleAccountId"
+		]
+	},
+	{
+		"name": "google-business-profile:batch-get-google-business-reviews",
+		"group": "google-business-profile",
+		"action": "batch-get-google-business-reviews",
+		"summary": "Batch Get Google Business Reviews",
+		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location. Confirm changes with the business owner before submitting.",
+		"method": "POST",
+		"pathTemplate": "/v1/accounts/{accountId}/gmb-reviews/batch",
+		"positionals": [
+			{
+				"name": "accountId",
+				"description": "",
+				"schema": {
+					"type": "string"
+				}
+			}
+		],
+		"flags": [
+			{
+				"name": "locationNames",
+				"in": "body",
+				"required": true,
+				"schema": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					}
+				},
+				"description": ""
+			},
+			{
+				"name": "pageSize",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "integer",
+					"minimum": 1,
+					"maximum": 50
+				},
+				"description": ""
+			},
+			{
+				"name": "pageToken",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "orderBy",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "string",
+					"enum": [
+						"updateTime desc",
+						"rating",
+						"rating desc"
+					]
+				},
+				"description": ""
+			}
+		],
+		"bodyMode": "flat",
+		"bodyKeys": [
+			"locationNames",
+			"pageSize",
+			"pageToken",
+			"orderBy"
+		]
+	},
+	{
+		"name": "google-business-profile:complete-google-business-verification",
+		"group": "google-business-profile",
+		"action": "complete-google-business-verification",
+		"summary": "Complete Google Business Verification",
+		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location. Confirm changes with the business owner before submitting.",
+		"method": "POST",
+		"pathTemplate": "/v1/accounts/{accountId}/gmb-verifications/{verificationId}/complete",
+		"positionals": [
+			{
+				"name": "accountId",
+				"description": "",
+				"schema": {
+					"type": "string"
+				}
+			},
+			{
+				"name": "verificationId",
+				"description": "",
+				"schema": {
+					"type": "string"
+				}
+			}
+		],
+		"flags": [
+			{
+				"name": "locationId",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "pin",
+				"in": "body",
+				"required": true,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			}
+		],
+		"bodyMode": "flat",
+		"bodyKeys": [
+			"pin"
+		]
+	},
+	{
+		"name": "google-business-profile:create-google-business-location",
+		"group": "google-business-profile",
+		"action": "create-google-business-location",
+		"summary": "Create Google Business Location",
+		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location. Confirm changes with the business owner before submitting.",
+		"method": "POST",
+		"pathTemplate": "/v1/accounts/{accountId}/gmb-locations",
+		"positionals": [
+			{
+				"name": "accountId",
+				"description": "",
+				"schema": {
+					"type": "string"
+				}
+			}
+		],
+		"flags": [
+			{
+				"name": "title",
+				"in": "body",
+				"required": true,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "languageCode",
+				"in": "body",
+				"required": true,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "primaryCategory",
+				"in": "body",
+				"required": true,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "additionalCategories",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					}
+				},
+				"description": ""
+			},
+			{
+				"name": "storefrontAddress",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "object",
+					"required": [
+						"regionCode",
+						"addressLines"
+					],
+					"properties": {
+						"regionCode": {
+							"type": "string"
+						},
+						"languageCode": {
+							"type": "string"
+						},
+						"postalCode": {
+							"type": "string"
+						},
+						"administrativeArea": {
+							"type": "string"
+						},
+						"locality": {
+							"type": "string"
+						},
+						"addressLines": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						}
+					}
+				},
+				"description": ""
+			},
+			{
+				"name": "serviceArea",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "object",
+					"required": [
+						"businessType"
+					],
+					"properties": {
+						"businessType": {
+							"type": "string",
+							"enum": [
+								"CUSTOMER_LOCATION_ONLY",
+								"CUSTOMER_AND_BUSINESS_LOCATION"
+							]
+						},
+						"regionCode": {
+							"type": "string"
+						},
+						"places": {
+							"type": "object",
+							"properties": {
+								"placeInfos": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"required": [
+											"placeName",
+											"placeId"
+										],
+										"properties": {
+											"placeName": {
+												"type": "string"
+											},
+											"placeId": {
+												"type": "string"
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				},
+				"description": ""
+			},
+			{
+				"name": "phone",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "websiteUri",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "description",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "regularHours",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "object",
+					"additionalProperties": true
+				},
+				"description": ""
+			},
+			{
+				"name": "validateOnly",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "boolean"
+				},
+				"description": ""
+			}
+		],
+		"bodyMode": "flat",
+		"bodyKeys": [
+			"title",
+			"languageCode",
+			"primaryCategory",
+			"additionalCategories",
+			"storefrontAddress",
+			"serviceArea",
+			"phone",
+			"websiteUri",
+			"description",
+			"regularHours",
+			"validateOnly"
+		]
+	},
+	{
+		"name": "google-business-profile:create-google-business-media",
+		"group": "google-business-profile",
+		"action": "create-google-business-media",
+		"summary": "Create Google Business Media",
+		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location. Confirm changes with the business owner before submitting.",
+		"method": "POST",
+		"pathTemplate": "/v1/accounts/{accountId}/gmb-media",
+		"positionals": [
+			{
+				"name": "accountId",
+				"description": "",
+				"schema": {
+					"type": "string"
+				}
+			}
+		],
+		"flags": [
+			{
+				"name": "locationId",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "sourceUrl",
+				"in": "body",
+				"required": true,
+				"schema": {
+					"type": "string",
+					"format": "uri"
+				},
+				"description": ""
+			},
+			{
+				"name": "mediaFormat",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "string",
+					"enum": [
+						"PHOTO",
+						"VIDEO"
+					]
+				},
+				"description": ""
+			},
+			{
+				"name": "description",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "category",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "string",
+					"enum": [
+						"CATEGORY_UNSPECIFIED",
+						"COVER",
+						"PROFILE",
+						"LOGO",
+						"EXTERIOR",
+						"INTERIOR",
+						"PRODUCT",
+						"FOOD_AND_DRINK",
+						"MENU",
+						"COMMON_AREA",
+						"ROOMS",
+						"TEAMS",
+						"AT_WORK",
+						"ADDITIONAL"
+					]
+				},
+				"description": ""
+			}
+		],
+		"bodyMode": "flat",
+		"bodyKeys": [
+			"sourceUrl",
+			"mediaFormat",
+			"description",
+			"category"
+		]
+	},
+	{
+		"name": "google-business-profile:create-google-business-place-action",
+		"group": "google-business-profile",
+		"action": "create-google-business-place-action",
+		"summary": "Create Google Business Place Action",
+		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location. Confirm changes with the business owner before submitting.",
+		"method": "POST",
+		"pathTemplate": "/v1/accounts/{accountId}/gmb-place-actions",
+		"positionals": [
+			{
+				"name": "accountId",
+				"description": "",
+				"schema": {
+					"type": "string"
+				}
+			}
+		],
+		"flags": [
+			{
+				"name": "locationId",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "uri",
+				"in": "body",
+				"required": true,
+				"schema": {
+					"type": "string",
+					"format": "uri"
+				},
+				"description": ""
+			},
+			{
+				"name": "placeActionType",
+				"in": "body",
+				"required": true,
+				"schema": {
+					"type": "string",
+					"enum": [
+						"APPOINTMENT",
+						"ONLINE_APPOINTMENT",
+						"DINING_RESERVATION",
+						"FOOD_ORDERING",
+						"FOOD_DELIVERY",
+						"FOOD_TAKEOUT",
+						"SHOP_ONLINE"
+					]
+				},
+				"description": ""
+			}
+		],
+		"bodyMode": "flat",
+		"bodyKeys": [
+			"uri",
+			"placeActionType"
+		]
+	},
+	{
+		"name": "google-business-profile:delete-google-business-media",
+		"group": "google-business-profile",
+		"action": "delete-google-business-media",
+		"summary": "Delete Google Business Media",
+		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location. Confirm changes with the business owner before submitting.",
+		"method": "DELETE",
+		"pathTemplate": "/v1/accounts/{accountId}/gmb-media",
+		"positionals": [
+			{
+				"name": "accountId",
+				"description": "",
+				"schema": {
+					"type": "string"
+				}
+			}
+		],
+		"flags": [
+			{
+				"name": "locationId",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "mediaId",
+				"in": "query",
+				"required": true,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			}
+		],
+		"bodyMode": null,
+		"bodyKeys": []
+	},
+	{
+		"name": "google-business-profile:delete-google-business-place-action",
+		"group": "google-business-profile",
+		"action": "delete-google-business-place-action",
+		"summary": "Delete Google Business Place Action",
+		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location. Confirm changes with the business owner before submitting.",
+		"method": "DELETE",
+		"pathTemplate": "/v1/accounts/{accountId}/gmb-place-actions",
+		"positionals": [
+			{
+				"name": "accountId",
+				"description": "",
+				"schema": {
+					"type": "string"
+				}
+			}
+		],
+		"flags": [
+			{
+				"name": "locationId",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "name",
+				"in": "query",
+				"required": true,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			}
+		],
+		"bodyMode": null,
+		"bodyKeys": []
+	},
+	{
+		"name": "google-business-profile:delete-google-business-post",
+		"group": "google-business-profile",
+		"action": "delete-google-business-post",
+		"summary": "Delete Google Business Post",
+		"description": "",
+		"method": "DELETE",
+		"pathTemplate": "/v1/accounts/{accountId}/gmb-posts/{postId}",
+		"positionals": [
+			{
+				"name": "accountId",
+				"description": "",
+				"schema": {
+					"type": "string"
+				}
+			},
+			{
+				"name": "postId",
+				"description": "",
+				"schema": {
+					"type": "string"
+				}
+			}
+		],
+		"flags": [],
+		"bodyMode": null,
+		"bodyKeys": []
+	},
+	{
+		"name": "google-business-profile:delete-google-business-review-reply",
+		"group": "google-business-profile",
+		"action": "delete-google-business-review-reply",
+		"summary": "Delete Google Business Review Reply",
+		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location. Confirm changes with the business owner before submitting.",
+		"method": "DELETE",
+		"pathTemplate": "/v1/accounts/{accountId}/gmb-reviews/{reviewId}/reply",
+		"positionals": [
+			{
+				"name": "accountId",
+				"description": "",
+				"schema": {
+					"type": "string"
+				}
+			},
+			{
+				"name": "reviewId",
+				"description": "",
+				"schema": {
+					"type": "string"
+				}
+			}
+		],
+		"flags": [],
+		"bodyMode": null,
+		"bodyKeys": []
+	},
+	{
+		"name": "google-business-profile:delete-inbox-review-reply",
+		"group": "google-business-profile",
+		"action": "delete-inbox-review-reply",
+		"summary": "Delete Inbox Review Reply",
+		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location. Confirm changes with the business owner before submitting.",
+		"method": "DELETE",
+		"pathTemplate": "/v1/inbox/reviews/{reviewId}/reply",
+		"positionals": [
+			{
+				"name": "reviewId",
+				"description": "",
+				"schema": {
+					"type": "string"
+				}
+			}
+		],
+		"flags": [
+			{
+				"name": "accountId",
+				"in": "body",
+				"required": true,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			}
+		],
+		"bodyMode": "flat",
+		"bodyKeys": [
+			"accountId"
+		]
+	},
+	{
+		"name": "google-business-profile:fetch-google-business-verification-options",
+		"group": "google-business-profile",
+		"action": "fetch-google-business-verification-options",
+		"summary": "Fetch Google Business Verification Options",
+		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location. Confirm changes with the business owner before submitting.",
+		"method": "POST",
+		"pathTemplate": "/v1/accounts/{accountId}/gmb-verifications/options",
+		"positionals": [
+			{
+				"name": "accountId",
+				"description": "",
+				"schema": {
+					"type": "string"
+				}
+			}
+		],
+		"flags": [
+			{
+				"name": "locationId",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "languageCode",
+				"in": "body",
+				"required": true,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "context",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "object",
+					"additionalProperties": true
+				},
+				"description": ""
+			}
+		],
+		"bodyMode": "flat",
+		"bodyKeys": [
+			"languageCode",
+			"context"
+		]
+	},
+	{
+		"name": "google-business-profile:get-gmb-attribute-metadata",
+		"group": "google-business-profile",
+		"action": "get-gmb-attribute-metadata",
+		"summary": "Get Google Business Profile Attribute Metadata",
+		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location.",
+		"method": "GET",
+		"pathTemplate": "/v1/accounts/{accountId}/gmb-attribute-metadata",
+		"positionals": [
+			{
+				"name": "accountId",
+				"description": "",
+				"schema": {
+					"type": "string"
+				}
+			}
+		],
+		"flags": [
+			{
+				"name": "locationId",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "categoryName",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "regionCode",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "languageCode",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "pageSize",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "integer",
+					"minimum": 1,
+					"maximum": 200
+				},
+				"description": ""
+			},
+			{
+				"name": "pageToken",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			}
+		],
+		"bodyMode": null,
+		"bodyKeys": []
+	},
+	{
+		"name": "google-business-profile:get-gmb-locations",
+		"group": "google-business-profile",
+		"action": "get-gmb-locations",
+		"summary": "Get Google Business Profile Locations",
+		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location.",
+		"method": "GET",
+		"pathTemplate": "/v1/accounts/{accountId}/gmb-locations",
+		"positionals": [
+			{
+				"name": "accountId",
+				"description": "",
+				"schema": {
+					"type": "string"
+				}
+			}
+		],
+		"flags": [
+			{
+				"name": "search",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "filter",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "limit",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "integer",
+					"minimum": 1,
+					"maximum": 500
+				},
+				"description": ""
+			}
+		],
+		"bodyMode": null,
+		"bodyKeys": []
+	},
+	{
+		"name": "google-business-profile:get-google-business-attributes",
+		"group": "google-business-profile",
+		"action": "get-google-business-attributes",
+		"summary": "Get Google Business Attributes",
+		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location.",
+		"method": "GET",
+		"pathTemplate": "/v1/accounts/{accountId}/gmb-attributes",
+		"positionals": [
+			{
+				"name": "accountId",
+				"description": "",
+				"schema": {
+					"type": "string"
+				}
+			}
+		],
+		"flags": [
+			{
+				"name": "locationId",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			}
+		],
+		"bodyMode": null,
+		"bodyKeys": []
+	},
+	{
+		"name": "google-business-profile:get-google-business-food-menus",
+		"group": "google-business-profile",
+		"action": "get-google-business-food-menus",
+		"summary": "Get Google Business Food Menus",
+		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location.",
+		"method": "GET",
+		"pathTemplate": "/v1/accounts/{accountId}/gmb-food-menus",
+		"positionals": [
+			{
+				"name": "accountId",
+				"description": "",
+				"schema": {
+					"type": "string"
+				}
+			}
+		],
+		"flags": [
+			{
+				"name": "locationId",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			}
+		],
+		"bodyMode": null,
+		"bodyKeys": []
+	},
+	{
+		"name": "google-business-profile:get-google-business-location-details",
+		"group": "google-business-profile",
+		"action": "get-google-business-location-details",
+		"summary": "Get Google Business Location Details",
+		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location.",
+		"method": "GET",
+		"pathTemplate": "/v1/accounts/{accountId}/gmb-location-details",
+		"positionals": [
+			{
+				"name": "accountId",
+				"description": "",
+				"schema": {
+					"type": "string"
+				}
+			}
+		],
+		"flags": [
+			{
+				"name": "locationId",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "readMask",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			}
+		],
+		"bodyMode": null,
+		"bodyKeys": []
+	},
+	{
+		"name": "google-business-profile:get-google-business-performance",
+		"group": "google-business-profile",
+		"action": "get-google-business-performance",
+		"summary": "Get Google Business Performance",
+		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location.",
+		"method": "GET",
+		"pathTemplate": "/v1/analytics/googlebusiness/performance",
+		"positionals": [],
+		"flags": [
+			{
+				"name": "accountId",
+				"in": "query",
+				"required": true,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "metrics",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "fromDate",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string",
+					"format": "date"
+				},
+				"description": ""
+			},
+			{
+				"name": "toDate",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string",
+					"format": "date"
+				},
+				"description": ""
+			},
+			{
+				"name": "startDate",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string",
+					"format": "date"
+				},
+				"description": ""
+			},
+			{
+				"name": "endDate",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string",
+					"format": "date"
+				},
+				"description": ""
+			}
+		],
+		"bodyMode": null,
+		"bodyKeys": []
+	},
+	{
+		"name": "google-business-profile:get-google-business-post",
+		"group": "google-business-profile",
+		"action": "get-google-business-post",
+		"summary": "Get Google Business Post",
+		"description": "",
+		"method": "GET",
+		"pathTemplate": "/v1/accounts/{accountId}/gmb-posts/{postId}",
+		"positionals": [
+			{
+				"name": "accountId",
+				"description": "",
+				"schema": {
+					"type": "string"
+				}
+			},
+			{
+				"name": "postId",
+				"description": "",
+				"schema": {
+					"type": "string"
+				}
+			}
+		],
+		"flags": [],
+		"bodyMode": null,
+		"bodyKeys": []
+	},
+	{
+		"name": "google-business-profile:get-google-business-review",
+		"group": "google-business-profile",
+		"action": "get-google-business-review",
+		"summary": "Get Google Business Review",
+		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location.",
+		"method": "GET",
+		"pathTemplate": "/v1/accounts/{accountId}/gmb-reviews/{reviewId}",
+		"positionals": [
+			{
+				"name": "accountId",
+				"description": "",
+				"schema": {
+					"type": "string"
+				}
+			},
+			{
+				"name": "reviewId",
+				"description": "",
+				"schema": {
+					"type": "string"
+				}
+			}
+		],
+		"flags": [
+			{
+				"name": "locationId",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			}
+		],
+		"bodyMode": null,
+		"bodyKeys": []
+	},
+	{
+		"name": "google-business-profile:get-google-business-reviews",
+		"group": "google-business-profile",
+		"action": "get-google-business-reviews",
+		"summary": "Get Google Business Reviews",
+		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location.",
+		"method": "GET",
+		"pathTemplate": "/v1/accounts/{accountId}/gmb-reviews",
+		"positionals": [
+			{
+				"name": "accountId",
+				"description": "",
+				"schema": {
+					"type": "string"
+				}
+			}
+		],
+		"flags": [
+			{
+				"name": "locationId",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "pageSize",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "integer",
+					"minimum": 1,
+					"maximum": 50
+				},
+				"description": ""
+			},
+			{
+				"name": "pageToken",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			}
+		],
+		"bodyMode": null,
+		"bodyKeys": []
+	},
+	{
+		"name": "google-business-profile:get-google-business-search-keywords",
+		"group": "google-business-profile",
+		"action": "get-google-business-search-keywords",
+		"summary": "Get Google Business Search Keywords",
+		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location.",
+		"method": "GET",
+		"pathTemplate": "/v1/analytics/googlebusiness/search-keywords",
+		"positionals": [],
+		"flags": [
+			{
+				"name": "accountId",
+				"in": "query",
+				"required": true,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "startMonth",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "endMonth",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "pageToken",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			}
+		],
+		"bodyMode": null,
+		"bodyKeys": []
+	},
+	{
+		"name": "google-business-profile:get-google-business-services",
+		"group": "google-business-profile",
+		"action": "get-google-business-services",
+		"summary": "Get Google Business Services",
+		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location.",
+		"method": "GET",
+		"pathTemplate": "/v1/accounts/{accountId}/gmb-services",
+		"positionals": [
+			{
+				"name": "accountId",
+				"description": "",
+				"schema": {
+					"type": "string"
+				}
+			}
+		],
+		"flags": [
+			{
+				"name": "locationId",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			}
+		],
+		"bodyMode": null,
+		"bodyKeys": []
+	},
+	{
+		"name": "google-business-profile:get-google-business-verifications",
+		"group": "google-business-profile",
+		"action": "get-google-business-verifications",
+		"summary": "Get Google Business Verifications",
+		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location.",
+		"method": "GET",
+		"pathTemplate": "/v1/accounts/{accountId}/gmb-verifications",
+		"positionals": [
+			{
+				"name": "accountId",
+				"description": "",
+				"schema": {
+					"type": "string"
+				}
+			}
+		],
+		"flags": [
+			{
+				"name": "locationId",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			}
+		],
+		"bodyMode": null,
+		"bodyKeys": []
+	},
+	{
+		"name": "google-business-profile:get-pending-o-auth-data",
+		"group": "google-business-profile",
+		"action": "get-pending-o-auth-data",
+		"summary": "Get Pending OAuth Data",
+		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location.",
+		"method": "GET",
+		"pathTemplate": "/v1/connect/pending-data",
+		"positionals": [],
+		"flags": [
+			{
+				"name": "token",
+				"in": "query",
+				"required": true,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			}
+		],
+		"bodyMode": null,
+		"bodyKeys": []
+	},
+	{
+		"name": "google-business-profile:list-google-business-categories",
+		"group": "google-business-profile",
+		"action": "list-google-business-categories",
+		"summary": "List Google Business Categories",
+		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location.",
+		"method": "GET",
+		"pathTemplate": "/v1/accounts/{accountId}/gmb-categories",
+		"positionals": [
+			{
+				"name": "accountId",
+				"description": "",
+				"schema": {
+					"type": "string"
+				}
+			}
+		],
+		"flags": [
+			{
+				"name": "regionCode",
+				"in": "query",
+				"required": true,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "languageCode",
+				"in": "query",
+				"required": true,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "query",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "pageToken",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			}
+		],
+		"bodyMode": null,
+		"bodyKeys": []
+	},
+	{
+		"name": "google-business-profile:list-google-business-locations",
+		"group": "google-business-profile",
+		"action": "list-google-business-locations",
+		"summary": "List Google Business Locations",
+		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location.",
+		"method": "GET",
+		"pathTemplate": "/v1/connect/googlebusiness/locations",
+		"positionals": [],
+		"flags": [
+			{
+				"name": "profileId",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "pendingDataToken",
+				"in": "query",
+				"required": true,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "search",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "filter",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			}
+		],
+		"bodyMode": null,
+		"bodyKeys": []
+	},
+	{
+		"name": "google-business-profile:list-google-business-media",
+		"group": "google-business-profile",
+		"action": "list-google-business-media",
+		"summary": "List Google Business Media",
+		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location.",
+		"method": "GET",
+		"pathTemplate": "/v1/accounts/{accountId}/gmb-media",
+		"positionals": [
+			{
+				"name": "accountId",
+				"description": "",
+				"schema": {
+					"type": "string"
+				}
+			}
+		],
+		"flags": [
+			{
+				"name": "locationId",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "pageSize",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "integer",
+					"minimum": 1,
+					"maximum": 100
+				},
+				"description": ""
+			},
+			{
+				"name": "pageToken",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			}
+		],
+		"bodyMode": null,
+		"bodyKeys": []
+	},
+	{
+		"name": "google-business-profile:list-google-business-place-actions",
+		"group": "google-business-profile",
+		"action": "list-google-business-place-actions",
+		"summary": "List Google Business Place Actions",
+		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location.",
+		"method": "GET",
+		"pathTemplate": "/v1/accounts/{accountId}/gmb-place-actions",
+		"positionals": [
+			{
+				"name": "accountId",
+				"description": "",
+				"schema": {
+					"type": "string"
+				}
+			}
+		],
+		"flags": [
+			{
+				"name": "locationId",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "pageSize",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "integer",
+					"minimum": 1,
+					"maximum": 100
+				},
+				"description": ""
+			},
+			{
+				"name": "pageToken",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			}
+		],
+		"bodyMode": null,
+		"bodyKeys": []
+	},
+	{
+		"name": "google-business-profile:list-google-business-posts",
+		"group": "google-business-profile",
+		"action": "list-google-business-posts",
+		"summary": "List Google Business Posts",
+		"description": "",
+		"method": "GET",
+		"pathTemplate": "/v1/accounts/{accountId}/gmb-posts",
+		"positionals": [
+			{
+				"name": "accountId",
+				"description": "",
+				"schema": {
+					"type": "string"
+				}
+			}
+		],
+		"flags": [
+			{
+				"name": "pageSize",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "pageToken",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			}
+		],
+		"bodyMode": null,
+		"bodyKeys": []
+	},
+	{
+		"name": "google-business-profile:list-inbox-reviews",
+		"group": "google-business-profile",
+		"action": "list-inbox-reviews",
+		"summary": "List Inbox Reviews",
+		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location.",
+		"method": "GET",
+		"pathTemplate": "/v1/inbox/reviews",
+		"positionals": [],
+		"flags": [
+			{
+				"name": "profileId",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "platform",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string",
+					"enum": [
+						"googlebusiness"
+					]
+				},
+				"description": ""
+			},
+			{
+				"name": "minRating",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "integer",
+					"minimum": 1,
+					"maximum": 5
+				},
+				"description": ""
+			},
+			{
+				"name": "maxRating",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "integer",
+					"minimum": 1,
+					"maximum": 5
+				},
+				"description": ""
+			},
+			{
+				"name": "hasReply",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "boolean"
+				},
+				"description": ""
+			},
+			{
+				"name": "sortBy",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string",
+					"enum": [
+						"date",
+						"rating"
+					]
+				},
+				"description": ""
+			},
+			{
+				"name": "sortOrder",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string",
+					"enum": [
+						"asc",
+						"desc"
+					]
+				},
+				"description": ""
+			},
+			{
+				"name": "limit",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "integer",
+					"minimum": 1,
+					"maximum": 50
+				},
+				"description": ""
+			},
+			{
+				"name": "cursor",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "accountId",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			}
+		],
+		"bodyMode": null,
+		"bodyKeys": []
+	},
+	{
+		"name": "google-business-profile:reply-to-google-business-review",
+		"group": "google-business-profile",
+		"action": "reply-to-google-business-review",
+		"summary": "Reply To Google Business Review",
+		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location. Confirm changes with the business owner before submitting.",
+		"method": "POST",
+		"pathTemplate": "/v1/accounts/{accountId}/gmb-reviews/{reviewId}/reply",
+		"positionals": [
+			{
+				"name": "accountId",
+				"description": "",
+				"schema": {
+					"type": "string"
+				}
+			},
+			{
+				"name": "reviewId",
+				"description": "",
+				"schema": {
+					"type": "string"
+				}
+			}
+		],
+		"flags": [
+			{
+				"name": "comment",
+				"in": "body",
+				"required": true,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			}
+		],
+		"bodyMode": "flat",
+		"bodyKeys": [
+			"comment"
+		]
+	},
+	{
+		"name": "google-business-profile:reply-to-inbox-review",
+		"group": "google-business-profile",
+		"action": "reply-to-inbox-review",
+		"summary": "Reply To Inbox Review",
+		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location. Confirm changes with the business owner before submitting.",
+		"method": "POST",
+		"pathTemplate": "/v1/inbox/reviews/{reviewId}/reply",
+		"positionals": [
+			{
+				"name": "reviewId",
+				"description": "",
+				"schema": {
+					"type": "string"
+				}
+			}
+		],
+		"flags": [
+			{
+				"name": "accountId",
+				"in": "body",
+				"required": true,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "message",
+				"in": "body",
+				"required": true,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			}
+		],
+		"bodyMode": "flat",
+		"bodyKeys": [
+			"accountId",
+			"message"
+		]
+	},
+	{
+		"name": "google-business-profile:search-google-business-locations",
+		"group": "google-business-profile",
+		"action": "search-google-business-locations",
+		"summary": "Search Google Business Locations",
+		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location. Confirm changes with the business owner before submitting.",
+		"method": "POST",
+		"pathTemplate": "/v1/accounts/{accountId}/gmb-locations/search",
+		"positionals": [
+			{
+				"name": "accountId",
+				"description": "",
+				"schema": {
+					"type": "string"
+				}
+			}
+		],
+		"flags": [
+			{
+				"name": "query",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "location",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "object",
+					"required": [
+						"title"
+					],
+					"properties": {
+						"title": {
+							"type": "string"
+						},
+						"storefrontAddress": {
+							"type": "object",
+							"additionalProperties": true
+						}
+					},
+					"additionalProperties": true
+				},
+				"description": ""
+			},
+			{
+				"name": "pageSize",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "integer",
+					"minimum": 1,
+					"maximum": 10
+				},
+				"description": ""
+			}
+		],
+		"bodyMode": "flat",
+		"bodyKeys": [
+			"query",
+			"location",
+			"pageSize"
+		]
+	},
+	{
+		"name": "google-business-profile:select-google-business-location",
+		"group": "google-business-profile",
+		"action": "select-google-business-location",
+		"summary": "Select Google Business Location",
+		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location. Confirm changes with the business owner before submitting.",
+		"method": "POST",
+		"pathTemplate": "/v1/connect/googlebusiness/select-location",
+		"positionals": [],
+		"flags": [
+			{
+				"name": "profileId",
+				"in": "body",
+				"required": true,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "locationId",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "locations",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"required": [
+							"locationId"
+						],
+						"properties": {
+							"locationId": {
+								"type": "string"
+							},
+							"accountId": {
+								"type": "string"
+							}
+						}
+					}
+				},
+				"description": ""
+			},
+			{
+				"name": "accountId",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "googleAccountId",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "pendingDataToken",
+				"in": "body",
+				"required": true,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			}
+		],
+		"bodyMode": "flat",
+		"bodyKeys": [
+			"profileId",
+			"locationId",
+			"locations",
+			"accountId",
+			"googleAccountId",
+			"pendingDataToken"
+		]
+	},
+	{
+		"name": "google-business-profile:start-google-business-verification",
+		"group": "google-business-profile",
+		"action": "start-google-business-verification",
+		"summary": "Start Google Business Verification",
+		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location. Confirm changes with the business owner before submitting.",
+		"method": "POST",
+		"pathTemplate": "/v1/accounts/{accountId}/gmb-verifications",
+		"positionals": [
+			{
+				"name": "accountId",
+				"description": "",
+				"schema": {
+					"type": "string"
+				}
+			}
+		],
+		"flags": [
+			{
+				"name": "locationId",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "method",
+				"in": "body",
+				"required": true,
+				"schema": {
+					"type": "string",
+					"enum": [
+						"ADDRESS",
+						"EMAIL",
+						"PHONE_CALL",
+						"SMS",
+						"AUTO",
+						"VETTED_PARTNER"
+					]
+				},
+				"description": ""
+			},
+			{
+				"name": "languageCode",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "phoneNumber",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "emailAddress",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "mailerContact",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "context",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "object",
+					"additionalProperties": true
+				},
+				"description": ""
+			}
+		],
+		"bodyMode": "flat",
+		"bodyKeys": [
+			"method",
+			"languageCode",
+			"phoneNumber",
+			"emailAddress",
+			"mailerContact",
+			"context"
+		]
+	},
+	{
+		"name": "google-business-profile:update-gmb-location",
+		"group": "google-business-profile",
+		"action": "update-gmb-location",
+		"summary": "Update Google Business Profile Location",
+		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location. Confirm changes with the business owner before submitting.",
+		"method": "PUT",
+		"pathTemplate": "/v1/accounts/{accountId}/gmb-locations",
+		"positionals": [
+			{
+				"name": "accountId",
+				"description": "",
+				"schema": {
+					"type": "string"
+				}
+			}
+		],
+		"flags": [
+			{
+				"name": "selectedLocationId",
+				"in": "body",
+				"required": true,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "googleAccountId",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			}
+		],
+		"bodyMode": "flat",
+		"bodyKeys": [
+			"selectedLocationId",
+			"googleAccountId"
+		]
+	},
+	{
+		"name": "google-business-profile:update-google-business-attributes",
+		"group": "google-business-profile",
+		"action": "update-google-business-attributes",
+		"summary": "Update Google Business Attributes",
+		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location. Confirm changes with the business owner before submitting.",
+		"method": "PUT",
+		"pathTemplate": "/v1/accounts/{accountId}/gmb-attributes",
+		"positionals": [
+			{
+				"name": "accountId",
+				"description": "",
+				"schema": {
+					"type": "string"
+				}
+			}
+		],
+		"flags": [
+			{
+				"name": "locationId",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "attributes",
+				"in": "body",
+				"required": true,
+				"schema": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"required": [
+							"name"
+						],
+						"properties": {
+							"name": {
+								"type": "string"
+							},
+							"valueType": {
+								"type": "string",
+								"enum": [
+									"ATTRIBUTE_VALUE_TYPE_UNSPECIFIED",
+									"BOOL",
+									"ENUM",
+									"URL",
+									"REPEATED_ENUM"
+								]
+							},
+							"values": {
+								"type": "array",
+								"items": {}
+							},
+							"repeatedEnumValue": {
+								"type": "object",
+								"properties": {
+									"setValues": {
+										"type": "array",
+										"items": {
+											"type": "string"
+										}
+									},
+									"unsetValues": {
+										"type": "array",
+										"items": {
+											"type": "string"
+										}
+									}
+								}
+							},
+							"uriValues": {
+								"type": "array",
+								"items": {
+									"type": "object",
+									"required": [
+										"uri"
+									],
+									"properties": {
+										"uri": {
+											"type": "string",
+											"format": "uri"
+										}
+									}
+								}
+							}
+						}
+					}
+				},
+				"description": ""
+			},
+			{
+				"name": "attributeMask",
+				"in": "body",
+				"required": true,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			}
+		],
+		"bodyMode": "flat",
+		"bodyKeys": [
+			"attributes",
+			"attributeMask"
+		]
+	},
+	{
+		"name": "google-business-profile:update-google-business-food-menus",
+		"group": "google-business-profile",
+		"action": "update-google-business-food-menus",
+		"summary": "Update Google Business Food Menus",
+		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location. Confirm changes with the business owner before submitting.",
+		"method": "PUT",
+		"pathTemplate": "/v1/accounts/{accountId}/gmb-food-menus",
+		"positionals": [
+			{
+				"name": "accountId",
+				"description": "",
+				"schema": {
+					"type": "string"
+				}
+			}
+		],
+		"flags": [
+			{
+				"name": "locationId",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "menus",
+				"in": "body",
+				"required": true,
+				"schema": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"required": [
+							"labels"
+						],
+						"properties": {
+							"labels": {
+								"type": "array",
+								"items": {
+									"type": "object",
+									"required": [
+										"displayName"
+									],
+									"properties": {
+										"displayName": {
+											"type": "string"
+										},
+										"description": {
+											"type": "string"
+										},
+										"languageCode": {
+											"type": "string"
+										}
+									}
+								}
+							},
+							"sections": {
+								"type": "array",
+								"items": {
+									"type": "object",
+									"required": [
+										"labels"
+									],
+									"properties": {
+										"labels": {
+											"type": "array",
+											"items": {
+												"type": "object",
+												"required": [
+													"displayName"
+												],
+												"properties": {
+													"displayName": {
+														"type": "object",
+														"additionalProperties": true
+													},
+													"description": {
+														"type": "object",
+														"additionalProperties": true
+													},
+													"languageCode": {
+														"type": "object",
+														"additionalProperties": true
+													}
+												}
+											}
+										},
+										"items": {
+											"type": "array",
+											"items": {
+												"type": "object",
+												"required": [
+													"labels"
+												],
+												"properties": {
+													"labels": {
+														"type": "object",
+														"additionalProperties": true
+													},
+													"attributes": {
+														"type": "object",
+														"additionalProperties": true
+													},
+													"options": {
+														"type": "object",
+														"additionalProperties": true
+													}
+												}
+											}
+										}
+									}
+								}
+							},
+							"cuisines": {
+								"type": "array",
+								"items": {
+									"type": "string"
+								}
+							},
+							"sourceUrl": {
+								"type": "string",
+								"format": "uri"
+							}
+						}
+					}
+				},
+				"description": ""
+			},
+			{
+				"name": "updateMask",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			}
+		],
+		"bodyMode": "flat",
+		"bodyKeys": [
+			"menus",
+			"updateMask"
+		]
+	},
+	{
+		"name": "google-business-profile:update-google-business-location-details",
+		"group": "google-business-profile",
+		"action": "update-google-business-location-details",
+		"summary": "Update Google Business Location Details",
+		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location. Confirm changes with the business owner before submitting.",
+		"method": "PUT",
+		"pathTemplate": "/v1/accounts/{accountId}/gmb-location-details",
+		"positionals": [
+			{
+				"name": "accountId",
+				"description": "",
+				"schema": {
+					"type": "string"
+				}
+			}
+		],
+		"flags": [
+			{
+				"name": "locationId",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "updateMask",
+				"in": "body",
+				"required": true,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "regularHours",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "object",
+					"properties": {
+						"periods": {
+							"type": "array",
+							"items": {
+								"type": "object",
+								"properties": {
+									"openDay": {
+										"type": "string"
+									},
+									"openTime": {
+										"type": "string"
+									},
+									"closeDay": {
+										"type": "string"
+									},
+									"closeTime": {
+										"type": "string"
+									}
+								}
+							}
+						}
+					}
+				},
+				"description": ""
+			},
+			{
+				"name": "specialHours",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "object",
+					"properties": {
+						"specialHourPeriods": {
+							"type": "array",
+							"items": {
+								"type": "object",
+								"properties": {
+									"startDate": {
+										"type": "object",
+										"properties": {
+											"year": {
+												"type": "integer"
+											},
+											"month": {
+												"type": "integer"
+											},
+											"day": {
+												"type": "integer"
+											}
+										}
+									},
+									"endDate": {
+										"type": "object",
+										"properties": {
+											"year": {
+												"type": "integer"
+											},
+											"month": {
+												"type": "integer"
+											},
+											"day": {
+												"type": "integer"
+											}
+										}
+									},
+									"openTime": {
+										"type": "string"
+									},
+									"closeTime": {
+										"type": "string"
+									},
+									"closed": {
+										"type": "boolean"
+									}
+								}
+							}
+						}
+					}
+				},
+				"description": ""
+			},
+			{
+				"name": "profile",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "object",
+					"properties": {
+						"description": {
+							"type": "string"
+						}
+					}
+				},
+				"description": ""
+			},
+			{
+				"name": "websiteUri",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "phoneNumbers",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "object",
+					"properties": {
+						"primaryPhone": {
+							"type": "string"
+						},
+						"additionalPhones": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						}
+					}
+				},
+				"description": ""
+			},
+			{
+				"name": "categories",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "object",
+					"properties": {
+						"primaryCategory": {
+							"type": "object",
+							"properties": {
+								"name": {
+									"type": "string"
+								}
+							}
+						},
+						"additionalCategories": {
+							"type": "array",
+							"items": {
+								"type": "object",
+								"properties": {
+									"name": {
+										"type": "string"
+									}
+								}
+							}
+						}
+					}
+				},
+				"description": ""
+			},
+			{
+				"name": "serviceItems",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"properties": {
+							"structuredServiceItem": {
+								"type": "object",
+								"properties": {
+									"serviceTypeId": {
+										"type": "string"
+									},
+									"description": {
+										"type": "string"
+									}
+								}
+							},
+							"freeFormServiceItem": {
+								"type": "object",
+								"properties": {
+									"category": {
+										"type": "string"
+									},
+									"label": {
+										"type": "object",
+										"properties": {
+											"displayName": {
+												"type": "string"
+											},
+											"languageCode": {
+												"type": "string"
+											}
+										}
+									}
+								}
+							},
+							"price": {
+								"type": "object",
+								"properties": {
+									"currencyCode": {
+										"type": "string"
+									},
+									"units": {
+										"type": "string"
+									},
+									"nanos": {
+										"type": "integer"
+									}
+								}
+							}
+						}
+					}
+				},
+				"description": ""
+			},
+			{
+				"name": "title",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "storeCode",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "labels",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					}
+				},
+				"description": ""
+			},
+			{
+				"name": "storefrontAddress",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "object",
+					"properties": {
+						"regionCode": {
+							"type": "string"
+						},
+						"languageCode": {
+							"type": "string"
+						},
+						"postalCode": {
+							"type": "string"
+						},
+						"administrativeArea": {
+							"type": "string"
+						},
+						"locality": {
+							"type": "string"
+						},
+						"addressLines": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						}
+					}
+				},
+				"description": ""
+			},
+			{
+				"name": "serviceArea",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "object",
+					"properties": {
+						"businessType": {
+							"type": "string",
+							"enum": [
+								"CUSTOMER_LOCATION_ONLY",
+								"CUSTOMER_AND_BUSINESS_LOCATION"
+							]
+						},
+						"places": {
+							"type": "object",
+							"properties": {
+								"placeInfos": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"placeName": {
+												"type": "string"
+											},
+											"placeId": {
+												"type": "string"
+											}
+										}
+									}
+								}
+							}
+						},
+						"regionCode": {
+							"type": "string"
+						}
+					}
+				},
+				"description": ""
+			},
+			{
+				"name": "openInfo",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "object",
+					"properties": {
+						"status": {
+							"type": "string",
+							"enum": [
+								"OPEN",
+								"CLOSED_PERMANENTLY",
+								"CLOSED_TEMPORARILY"
+							]
+						},
+						"openingDate": {
+							"type": "object",
+							"properties": {
+								"year": {
+									"type": "integer"
+								},
+								"month": {
+									"type": "integer"
+								},
+								"day": {
+									"type": "integer"
+								}
+							}
+						}
+					}
+				},
+				"description": ""
+			},
+			{
+				"name": "moreHours",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"properties": {
+							"hoursTypeId": {
+								"type": "string"
+							},
+							"periods": {
+								"type": "array",
+								"items": {
+									"type": "object",
+									"properties": {
+										"openDay": {
+											"type": "string"
+										},
+										"openTime": {
+											"type": "string"
+										},
+										"closeDay": {
+											"type": "string"
+										},
+										"closeTime": {
+											"type": "string"
+										}
+									}
+								}
+							}
+						}
+					}
+				},
+				"description": ""
+			},
+			{
+				"name": "latlng",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "object",
+					"properties": {
+						"latitude": {
+							"type": "number"
+						},
+						"longitude": {
+							"type": "number"
+						}
+					}
+				},
+				"description": ""
+			},
+			{
+				"name": "adWordsLocationExtensions",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "object",
+					"properties": {
+						"adPhone": {
+							"type": "string"
+						}
+					}
+				},
+				"description": ""
+			}
+		],
+		"bodyMode": "flat",
+		"bodyKeys": [
+			"updateMask",
+			"regularHours",
+			"specialHours",
+			"profile",
+			"websiteUri",
+			"phoneNumbers",
+			"categories",
+			"serviceItems",
+			"title",
+			"storeCode",
+			"labels",
+			"storefrontAddress",
+			"serviceArea",
+			"openInfo",
+			"moreHours",
+			"latlng",
+			"adWordsLocationExtensions"
+		]
+	},
+	{
+		"name": "google-business-profile:update-google-business-place-action",
+		"group": "google-business-profile",
+		"action": "update-google-business-place-action",
+		"summary": "Update Google Business Place Action",
+		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location. Confirm changes with the business owner before submitting.",
+		"method": "PATCH",
+		"pathTemplate": "/v1/accounts/{accountId}/gmb-place-actions",
+		"positionals": [
+			{
+				"name": "accountId",
+				"description": "",
+				"schema": {
+					"type": "string"
+				}
+			}
+		],
+		"flags": [
+			{
+				"name": "locationId",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "name",
+				"in": "body",
+				"required": true,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "uri",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "string",
+					"format": "uri"
+				},
+				"description": ""
+			},
+			{
+				"name": "placeActionType",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "string",
+					"enum": [
+						"APPOINTMENT",
+						"ONLINE_APPOINTMENT",
+						"DINING_RESERVATION",
+						"FOOD_ORDERING",
+						"FOOD_DELIVERY",
+						"FOOD_TAKEOUT",
+						"SHOP_ONLINE"
+					]
+				},
+				"description": ""
+			}
+		],
+		"bodyMode": "flat",
+		"bodyKeys": [
+			"name",
+			"uri",
+			"placeActionType"
+		]
+	},
+	{
+		"name": "google-business-profile:update-google-business-post",
+		"group": "google-business-profile",
+		"action": "update-google-business-post",
+		"summary": "Update Google Business Post",
+		"description": "",
+		"method": "PATCH",
+		"pathTemplate": "/v1/accounts/{accountId}/gmb-posts/{postId}",
+		"positionals": [
+			{
+				"name": "accountId",
+				"description": "",
+				"schema": {
+					"type": "string"
+				}
+			},
+			{
+				"name": "postId",
+				"description": "",
+				"schema": {
+					"type": "string"
+				}
+			}
+		],
+		"flags": [
+			{
+				"name": "locationId",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "languageCode",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "topicType",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "string",
+					"enum": [
+						"STANDARD",
+						"EVENT",
+						"OFFER"
+					]
+				},
+				"description": ""
+			},
+			{
+				"name": "callToAction",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "object",
+					"required": [
+						"type",
+						"url"
+					],
+					"properties": {
+						"type": {
+							"type": "string",
+							"enum": [
+								"LEARN_MORE",
+								"BOOK",
+								"ORDER",
+								"SHOP",
+								"SIGN_UP",
+								"CALL"
+							]
+						},
+						"url": {
+							"type": "string",
+							"format": "uri"
+						}
+					}
+				},
+				"description": ""
+			},
+			{
+				"name": "event",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "object",
+					"required": [
+						"title",
+						"schedule"
+					],
+					"properties": {
+						"title": {
+							"type": "string"
+						},
+						"schedule": {
+							"type": "object",
+							"required": [
+								"startDate",
+								"endDate"
+							],
+							"properties": {
+								"startDate": {
+									"type": "object",
+									"required": [
+										"year",
+										"month",
+										"day"
+									],
+									"properties": {
+										"year": {
+											"type": "integer"
+										},
+										"month": {
+											"type": "integer",
+											"minimum": 1,
+											"maximum": 12
+										},
+										"day": {
+											"type": "integer",
+											"minimum": 1,
+											"maximum": 31
+										}
+									}
+								},
+								"startTime": {
+									"type": "object",
+									"properties": {
+										"hours": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 23
+										},
+										"minutes": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 59
+										}
+									}
+								},
+								"endDate": {
+									"type": "object",
+									"required": [
+										"year",
+										"month",
+										"day"
+									],
+									"properties": {
+										"year": {
+											"type": "integer"
+										},
+										"month": {
+											"type": "integer",
+											"minimum": 1,
+											"maximum": 12
+										},
+										"day": {
+											"type": "integer",
+											"minimum": 1,
+											"maximum": 31
+										}
+									}
+								},
+								"endTime": {
+									"type": "object",
+									"properties": {
+										"hours": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 23
+										},
+										"minutes": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 59
+										}
+									}
+								}
+							}
+						}
+					}
+				},
+				"description": ""
+			},
+			{
+				"name": "offer",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "object",
+					"properties": {
+						"redeemOnlineUrl": {
+							"type": "string",
+							"format": "uri"
+						},
+						"termsConditions": {
+							"type": "string"
+						},
+						"couponCode": {
+							"type": "string"
+						}
+					}
+				},
+				"description": ""
+			},
+			{
+				"name": "summary",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "media",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"additionalProperties": true
+					}
+				},
+				"description": ""
+			}
+		],
+		"bodyMode": "flat",
+		"bodyKeys": [
+			"locationId",
+			"languageCode",
+			"topicType",
+			"callToAction",
+			"event",
+			"offer",
+			"summary",
+			"media"
+		]
+	},
+	{
+		"name": "google-business-profile:update-google-business-services",
+		"group": "google-business-profile",
+		"action": "update-google-business-services",
+		"summary": "Update Google Business Services",
+		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location. Confirm changes with the business owner before submitting.",
+		"method": "PUT",
+		"pathTemplate": "/v1/accounts/{accountId}/gmb-services",
+		"positionals": [
+			{
+				"name": "accountId",
+				"description": "",
+				"schema": {
+					"type": "string"
+				}
+			}
+		],
+		"flags": [
+			{
+				"name": "locationId",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string"
+				},
+				"description": ""
+			},
+			{
+				"name": "serviceItems",
+				"in": "body",
+				"required": true,
+				"schema": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"properties": {
+							"structuredServiceItem": {
+								"type": "object",
+								"required": [
+									"serviceTypeId"
+								],
+								"properties": {
+									"serviceTypeId": {
+										"type": "string"
+									},
+									"description": {
+										"type": "string"
+									}
+								}
+							},
+							"freeFormServiceItem": {
+								"type": "object",
+								"required": [
+									"category",
+									"label"
+								],
+								"properties": {
+									"category": {
+										"type": "string"
+									},
+									"label": {
+										"type": "object",
+										"required": [
+											"displayName"
+										],
+										"properties": {
+											"displayName": {
+												"type": "string"
+											},
+											"description": {
+												"type": "string"
+											},
+											"languageCode": {
+												"type": "string"
+											}
+										}
+									}
+								}
+							},
+							"price": {
+								"type": "object",
+								"properties": {
+									"currencyCode": {
+										"type": "string"
+									},
+									"units": {
+										"type": "string"
+									},
+									"nanos": {
+										"type": "integer"
+									}
+								}
+							}
+						}
+					}
+				},
+				"description": ""
+			}
+		],
+		"bodyMode": "flat",
+		"bodyKeys": [
+			"serviceItems"
 		]
 	},
 	{
@@ -5208,7 +8446,8 @@ export const generatedCommands: GeneratedCommand[] = [
 									"threads",
 									"pinterest",
 									"bluesky",
-									"telegram"
+									"telegram",
+									"googlebusiness"
 								]
 							},
 							"accountId": {
@@ -5657,6 +8896,162 @@ export const generatedCommands: GeneratedCommand[] = [
 												"description": "When true, Telegram blocks forwarding and saving of the post."
 											}
 										}
+									},
+									{
+										"type": "object",
+										"properties": {
+											"locationId": {
+												"type": "string"
+											},
+											"languageCode": {
+												"type": "string"
+											},
+											"topicType": {
+												"type": "string",
+												"enum": [
+													"STANDARD",
+													"EVENT",
+													"OFFER"
+												]
+											},
+											"callToAction": {
+												"type": "object",
+												"required": [
+													"type",
+													"url"
+												],
+												"properties": {
+													"type": {
+														"type": "string",
+														"enum": [
+															"LEARN_MORE",
+															"BOOK",
+															"ORDER",
+															"SHOP",
+															"SIGN_UP",
+															"CALL"
+														]
+													},
+													"url": {
+														"type": "string",
+														"format": "uri"
+													}
+												}
+											},
+											"event": {
+												"type": "object",
+												"required": [
+													"title",
+													"schedule"
+												],
+												"properties": {
+													"title": {
+														"type": "string"
+													},
+													"schedule": {
+														"type": "object",
+														"required": [
+															"startDate",
+															"endDate"
+														],
+														"properties": {
+															"startDate": {
+																"type": "object",
+																"required": [
+																	"year",
+																	"month",
+																	"day"
+																],
+																"properties": {
+																	"year": {
+																		"type": "integer"
+																	},
+																	"month": {
+																		"type": "integer",
+																		"minimum": 1,
+																		"maximum": 12
+																	},
+																	"day": {
+																		"type": "integer",
+																		"minimum": 1,
+																		"maximum": 31
+																	}
+																}
+															},
+															"startTime": {
+																"type": "object",
+																"properties": {
+																	"hours": {
+																		"type": "integer",
+																		"minimum": 0,
+																		"maximum": 23
+																	},
+																	"minutes": {
+																		"type": "integer",
+																		"minimum": 0,
+																		"maximum": 59
+																	}
+																}
+															},
+															"endDate": {
+																"type": "object",
+																"required": [
+																	"year",
+																	"month",
+																	"day"
+																],
+																"properties": {
+																	"year": {
+																		"type": "integer"
+																	},
+																	"month": {
+																		"type": "integer",
+																		"minimum": 1,
+																		"maximum": 12
+																	},
+																	"day": {
+																		"type": "integer",
+																		"minimum": 1,
+																		"maximum": 31
+																	}
+																}
+															},
+															"endTime": {
+																"type": "object",
+																"properties": {
+																	"hours": {
+																		"type": "integer",
+																		"minimum": 0,
+																		"maximum": 23
+																	},
+																	"minutes": {
+																		"type": "integer",
+																		"minimum": 0,
+																		"maximum": 59
+																	}
+																}
+															}
+														}
+													}
+												}
+											},
+											"offer": {
+												"type": "object",
+												"properties": {
+													"redeemOnlineUrl": {
+														"type": "string",
+														"format": "uri"
+													},
+													"termsConditions": {
+														"type": "string"
+													},
+													"couponCode": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"description": "Google Business Profile local post. Use one connected location per target. EVENT and OFFER need an event title and schedule. CALL takes no URL."
 									}
 								]
 							}
@@ -5842,7 +9237,8 @@ export const generatedCommands: GeneratedCommand[] = [
 						"threads",
 						"pinterest",
 						"bluesky",
-						"telegram"
+						"telegram",
+						"googlebusiness"
 					]
 				},
 				"description": "Filter posts to those with a target on this platform. `twitter` is accepted as an alias for `x`."
@@ -6124,7 +9520,8 @@ export const generatedCommands: GeneratedCommand[] = [
 									"threads",
 									"pinterest",
 									"bluesky",
-									"telegram"
+									"telegram",
+									"googlebusiness"
 								]
 							},
 							"accountId": {
@@ -6573,6 +9970,162 @@ export const generatedCommands: GeneratedCommand[] = [
 												"description": "When true, Telegram blocks forwarding and saving of the post."
 											}
 										}
+									},
+									{
+										"type": "object",
+										"properties": {
+											"locationId": {
+												"type": "string"
+											},
+											"languageCode": {
+												"type": "string"
+											},
+											"topicType": {
+												"type": "string",
+												"enum": [
+													"STANDARD",
+													"EVENT",
+													"OFFER"
+												]
+											},
+											"callToAction": {
+												"type": "object",
+												"required": [
+													"type",
+													"url"
+												],
+												"properties": {
+													"type": {
+														"type": "string",
+														"enum": [
+															"LEARN_MORE",
+															"BOOK",
+															"ORDER",
+															"SHOP",
+															"SIGN_UP",
+															"CALL"
+														]
+													},
+													"url": {
+														"type": "string",
+														"format": "uri"
+													}
+												}
+											},
+											"event": {
+												"type": "object",
+												"required": [
+													"title",
+													"schedule"
+												],
+												"properties": {
+													"title": {
+														"type": "string"
+													},
+													"schedule": {
+														"type": "object",
+														"required": [
+															"startDate",
+															"endDate"
+														],
+														"properties": {
+															"startDate": {
+																"type": "object",
+																"required": [
+																	"year",
+																	"month",
+																	"day"
+																],
+																"properties": {
+																	"year": {
+																		"type": "integer"
+																	},
+																	"month": {
+																		"type": "integer",
+																		"minimum": 1,
+																		"maximum": 12
+																	},
+																	"day": {
+																		"type": "integer",
+																		"minimum": 1,
+																		"maximum": 31
+																	}
+																}
+															},
+															"startTime": {
+																"type": "object",
+																"properties": {
+																	"hours": {
+																		"type": "integer",
+																		"minimum": 0,
+																		"maximum": 23
+																	},
+																	"minutes": {
+																		"type": "integer",
+																		"minimum": 0,
+																		"maximum": 59
+																	}
+																}
+															},
+															"endDate": {
+																"type": "object",
+																"required": [
+																	"year",
+																	"month",
+																	"day"
+																],
+																"properties": {
+																	"year": {
+																		"type": "integer"
+																	},
+																	"month": {
+																		"type": "integer",
+																		"minimum": 1,
+																		"maximum": 12
+																	},
+																	"day": {
+																		"type": "integer",
+																		"minimum": 1,
+																		"maximum": 31
+																	}
+																}
+															},
+															"endTime": {
+																"type": "object",
+																"properties": {
+																	"hours": {
+																		"type": "integer",
+																		"minimum": 0,
+																		"maximum": 23
+																	},
+																	"minutes": {
+																		"type": "integer",
+																		"minimum": 0,
+																		"maximum": 59
+																	}
+																}
+															}
+														}
+													}
+												}
+											},
+											"offer": {
+												"type": "object",
+												"properties": {
+													"redeemOnlineUrl": {
+														"type": "string",
+														"format": "uri"
+													},
+													"termsConditions": {
+														"type": "string"
+													},
+													"couponCode": {
+														"type": "string"
+													}
+												}
+											}
+										},
+										"description": "Google Business Profile local post. Use one connected location per target. EVENT and OFFER need an event title and schedule. CALL takes no URL."
 									}
 								]
 							}
@@ -7309,6 +10862,10 @@ export const generatedCommands: GeneratedCommand[] = [
 							"post.platform.published",
 							"post.platform.failed",
 							"post.external.created",
+							"post.external.updated",
+							"post.external.deleted",
+							"review.new",
+							"review.updated",
 							"account.connected",
 							"account.needs_reauth",
 							"account.disconnected",
@@ -7514,6 +11071,10 @@ export const generatedCommands: GeneratedCommand[] = [
 						"post.platform.published",
 						"post.platform.failed",
 						"post.external.created",
+						"post.external.updated",
+						"post.external.deleted",
+						"review.new",
+						"review.updated",
 						"account.connected",
 						"account.needs_reauth",
 						"account.disconnected",
@@ -7695,6 +11256,10 @@ export const generatedCommands: GeneratedCommand[] = [
 							"post.platform.published",
 							"post.platform.failed",
 							"post.external.created",
+							"post.external.updated",
+							"post.external.deleted",
+							"review.new",
+							"review.updated",
 							"account.connected",
 							"account.needs_reauth",
 							"account.disconnected",
