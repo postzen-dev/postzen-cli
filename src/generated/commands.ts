@@ -3465,7 +3465,7 @@ export const generatedCommands: GeneratedCommand[] = [
 		"group": "google-business-profile",
 		"action": "assign-google-business-location",
 		"summary": "Assign Google Business Location",
-		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location. Confirm changes with the business owner before submitting.",
+		"description": "Use a PostZen account ID for a connected Google Business Profile location within your API key’s scope. Confirm changes with the business owner before submitting. Requires an API key with access to all profiles.",
 		"method": "POST",
 		"pathTemplate": "/v1/accounts/{accountId}/gmb-locations/assign",
 		"positionals": [
@@ -3518,7 +3518,7 @@ export const generatedCommands: GeneratedCommand[] = [
 		"group": "google-business-profile",
 		"action": "batch-get-google-business-reviews",
 		"summary": "Batch Get Google Business Reviews",
-		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location. Confirm changes with the business owner before submitting.",
+		"description": "Use a PostZen account ID for a connected Google Business Profile location within your API key’s scope. Confirm changes with the business owner before submitting.",
 		"method": "POST",
 		"pathTemplate": "/v1/accounts/{accountId}/gmb-reviews/batch",
 		"positionals": [
@@ -3591,7 +3591,7 @@ export const generatedCommands: GeneratedCommand[] = [
 		"group": "google-business-profile",
 		"action": "complete-google-business-verification",
 		"summary": "Complete Google Business Verification",
-		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location. Confirm changes with the business owner before submitting.",
+		"description": "Use a PostZen account ID for a connected Google Business Profile location within your API key’s scope. Confirm changes with the business owner before submitting.",
 		"method": "POST",
 		"pathTemplate": "/v1/accounts/{accountId}/gmb-verifications/{verificationId}/complete",
 		"positionals": [
@@ -3640,7 +3640,7 @@ export const generatedCommands: GeneratedCommand[] = [
 		"group": "google-business-profile",
 		"action": "create-google-business-location",
 		"summary": "Create Google Business Location",
-		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location. Confirm changes with the business owner before submitting.",
+		"description": "Use a PostZen account ID for a connected Google Business Profile location within your API key’s scope. Confirm changes with the business owner before submitting. Requires an API key with access to all profiles.",
 		"method": "POST",
 		"pathTemplate": "/v1/accounts/{accountId}/gmb-locations",
 		"positionals": [
@@ -3842,7 +3842,7 @@ export const generatedCommands: GeneratedCommand[] = [
 		"group": "google-business-profile",
 		"action": "create-google-business-media",
 		"summary": "Create Google Business Media",
-		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location. Confirm changes with the business owner before submitting.",
+		"description": "Use a PostZen account ID for a connected Google Business Profile location within your API key’s scope. Confirm changes with the business owner before submitting.",
 		"method": "POST",
 		"pathTemplate": "/v1/accounts/{accountId}/gmb-media",
 		"positionals": [
@@ -3935,7 +3935,7 @@ export const generatedCommands: GeneratedCommand[] = [
 		"group": "google-business-profile",
 		"action": "create-google-business-place-action",
 		"summary": "Create Google Business Place Action",
-		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location. Confirm changes with the business owner before submitting.",
+		"description": "Use a PostZen account ID for a connected Google Business Profile location within your API key’s scope. Confirm changes with the business owner before submitting.",
 		"method": "POST",
 		"pathTemplate": "/v1/accounts/{accountId}/gmb-place-actions",
 		"positionals": [
@@ -3997,7 +3997,7 @@ export const generatedCommands: GeneratedCommand[] = [
 		"group": "google-business-profile",
 		"action": "delete-google-business-media",
 		"summary": "Delete Google Business Media",
-		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location. Confirm changes with the business owner before submitting.",
+		"description": "Use a PostZen account ID for a connected Google Business Profile location within your API key’s scope. Confirm changes with the business owner before submitting.",
 		"method": "DELETE",
 		"pathTemplate": "/v1/accounts/{accountId}/gmb-media",
 		"positionals": [
@@ -4037,7 +4037,7 @@ export const generatedCommands: GeneratedCommand[] = [
 		"group": "google-business-profile",
 		"action": "delete-google-business-place-action",
 		"summary": "Delete Google Business Place Action",
-		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location. Confirm changes with the business owner before submitting.",
+		"description": "Use a PostZen account ID for a connected Google Business Profile location within your API key’s scope. Confirm changes with the business owner before submitting.",
 		"method": "DELETE",
 		"pathTemplate": "/v1/accounts/{accountId}/gmb-place-actions",
 		"positionals": [
@@ -4105,7 +4105,7 @@ export const generatedCommands: GeneratedCommand[] = [
 		"group": "google-business-profile",
 		"action": "delete-google-business-review-reply",
 		"summary": "Delete Google Business Review Reply",
-		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location. Confirm changes with the business owner before submitting.",
+		"description": "Use a PostZen account ID for a connected Google Business Profile location within your API key’s scope. Confirm changes with the business owner before submitting.",
 		"method": "DELETE",
 		"pathTemplate": "/v1/accounts/{accountId}/gmb-reviews/{reviewId}/reply",
 		"positionals": [
@@ -4133,7 +4133,7 @@ export const generatedCommands: GeneratedCommand[] = [
 		"group": "google-business-profile",
 		"action": "delete-inbox-review-reply",
 		"summary": "Delete Inbox Review Reply",
-		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location. Confirm changes with the business owner before submitting.",
+		"description": "Use a PostZen account ID for a connected Google Business Profile location within your API key’s scope. Confirm changes with the business owner before submitting.",
 		"method": "DELETE",
 		"pathTemplate": "/v1/inbox/reviews/{reviewId}/reply",
 		"positionals": [
@@ -4166,7 +4166,7 @@ export const generatedCommands: GeneratedCommand[] = [
 		"group": "google-business-profile",
 		"action": "fetch-google-business-verification-options",
 		"summary": "Fetch Google Business Verification Options",
-		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location. Confirm changes with the business owner before submitting.",
+		"description": "Use a PostZen account ID for a connected Google Business Profile location within your API key’s scope. Confirm changes with the business owner before submitting.",
 		"method": "POST",
 		"pathTemplate": "/v1/accounts/{accountId}/gmb-verifications/options",
 		"positionals": [
@@ -4219,7 +4219,7 @@ export const generatedCommands: GeneratedCommand[] = [
 		"group": "google-business-profile",
 		"action": "get-gmb-attribute-metadata",
 		"summary": "Get Google Business Profile Attribute Metadata",
-		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location.",
+		"description": "Use a PostZen account ID for a connected Google Business Profile location within your API key’s scope.",
 		"method": "GET",
 		"pathTemplate": "/v1/accounts/{accountId}/gmb-attribute-metadata",
 		"positionals": [
@@ -4297,7 +4297,7 @@ export const generatedCommands: GeneratedCommand[] = [
 		"group": "google-business-profile",
 		"action": "get-gmb-locations",
 		"summary": "Get Google Business Profile Locations",
-		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location.",
+		"description": "Use a PostZen account ID for a connected Google Business Profile location within your API key’s scope. Requires an API key with access to all profiles.",
 		"method": "GET",
 		"pathTemplate": "/v1/accounts/{accountId}/gmb-locations",
 		"positionals": [
@@ -4348,7 +4348,7 @@ export const generatedCommands: GeneratedCommand[] = [
 		"group": "google-business-profile",
 		"action": "get-google-business-attributes",
 		"summary": "Get Google Business Attributes",
-		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location.",
+		"description": "Use a PostZen account ID for a connected Google Business Profile location within your API key’s scope.",
 		"method": "GET",
 		"pathTemplate": "/v1/accounts/{accountId}/gmb-attributes",
 		"positionals": [
@@ -4379,7 +4379,7 @@ export const generatedCommands: GeneratedCommand[] = [
 		"group": "google-business-profile",
 		"action": "get-google-business-food-menus",
 		"summary": "Get Google Business Food Menus",
-		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location.",
+		"description": "Use a PostZen account ID for a connected Google Business Profile location within your API key’s scope.",
 		"method": "GET",
 		"pathTemplate": "/v1/accounts/{accountId}/gmb-food-menus",
 		"positionals": [
@@ -4410,7 +4410,7 @@ export const generatedCommands: GeneratedCommand[] = [
 		"group": "google-business-profile",
 		"action": "get-google-business-location-details",
 		"summary": "Get Google Business Location Details",
-		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location.",
+		"description": "Use a PostZen account ID for a connected Google Business Profile location within your API key’s scope.",
 		"method": "GET",
 		"pathTemplate": "/v1/accounts/{accountId}/gmb-location-details",
 		"positionals": [
@@ -4450,7 +4450,7 @@ export const generatedCommands: GeneratedCommand[] = [
 		"group": "google-business-profile",
 		"action": "get-google-business-performance",
 		"summary": "Get Google Business Performance",
-		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location.",
+		"description": "Use a PostZen account ID for a connected Google Business Profile location within your API key’s scope.",
 		"method": "GET",
 		"pathTemplate": "/v1/analytics/googlebusiness/performance",
 		"positionals": [],
@@ -4550,7 +4550,7 @@ export const generatedCommands: GeneratedCommand[] = [
 		"group": "google-business-profile",
 		"action": "get-google-business-review",
 		"summary": "Get Google Business Review",
-		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location.",
+		"description": "Use a PostZen account ID for a connected Google Business Profile location within your API key’s scope.",
 		"method": "GET",
 		"pathTemplate": "/v1/accounts/{accountId}/gmb-reviews/{reviewId}",
 		"positionals": [
@@ -4588,7 +4588,7 @@ export const generatedCommands: GeneratedCommand[] = [
 		"group": "google-business-profile",
 		"action": "get-google-business-reviews",
 		"summary": "Get Google Business Reviews",
-		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location.",
+		"description": "Use a PostZen account ID for a connected Google Business Profile location within your API key’s scope.",
 		"method": "GET",
 		"pathTemplate": "/v1/accounts/{accountId}/gmb-reviews",
 		"positionals": [
@@ -4639,7 +4639,7 @@ export const generatedCommands: GeneratedCommand[] = [
 		"group": "google-business-profile",
 		"action": "get-google-business-search-keywords",
 		"summary": "Get Google Business Search Keywords",
-		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location.",
+		"description": "Use a PostZen account ID for a connected Google Business Profile location within your API key’s scope.",
 		"method": "GET",
 		"pathTemplate": "/v1/analytics/googlebusiness/search-keywords",
 		"positionals": [],
@@ -4689,7 +4689,7 @@ export const generatedCommands: GeneratedCommand[] = [
 		"group": "google-business-profile",
 		"action": "get-google-business-services",
 		"summary": "Get Google Business Services",
-		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location.",
+		"description": "Use a PostZen account ID for a connected Google Business Profile location within your API key’s scope.",
 		"method": "GET",
 		"pathTemplate": "/v1/accounts/{accountId}/gmb-services",
 		"positionals": [
@@ -4720,7 +4720,7 @@ export const generatedCommands: GeneratedCommand[] = [
 		"group": "google-business-profile",
 		"action": "get-google-business-verifications",
 		"summary": "Get Google Business Verifications",
-		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location.",
+		"description": "Use a PostZen account ID for a connected Google Business Profile location within your API key’s scope.",
 		"method": "GET",
 		"pathTemplate": "/v1/accounts/{accountId}/gmb-verifications",
 		"positionals": [
@@ -4751,7 +4751,7 @@ export const generatedCommands: GeneratedCommand[] = [
 		"group": "google-business-profile",
 		"action": "get-pending-o-auth-data",
 		"summary": "Get Pending OAuth Data",
-		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location.",
+		"description": "Use the short-lived token returned after Google consent to load the pending location selection.",
 		"method": "GET",
 		"pathTemplate": "/v1/connect/pending-data",
 		"positionals": [],
@@ -4774,7 +4774,7 @@ export const generatedCommands: GeneratedCommand[] = [
 		"group": "google-business-profile",
 		"action": "list-google-business-categories",
 		"summary": "List Google Business Categories",
-		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location.",
+		"description": "Use a PostZen account ID for a connected Google Business Profile location within your API key’s scope.",
 		"method": "GET",
 		"pathTemplate": "/v1/accounts/{accountId}/gmb-categories",
 		"positionals": [
@@ -4832,7 +4832,7 @@ export const generatedCommands: GeneratedCommand[] = [
 		"group": "google-business-profile",
 		"action": "list-google-business-locations",
 		"summary": "List Google Business Locations",
-		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location.",
+		"description": "List locations available for selection after Google consent using the pending data token.",
 		"method": "GET",
 		"pathTemplate": "/v1/connect/googlebusiness/locations",
 		"positionals": [],
@@ -4882,7 +4882,7 @@ export const generatedCommands: GeneratedCommand[] = [
 		"group": "google-business-profile",
 		"action": "list-google-business-media",
 		"summary": "List Google Business Media",
-		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location.",
+		"description": "Use a PostZen account ID for a connected Google Business Profile location within your API key’s scope.",
 		"method": "GET",
 		"pathTemplate": "/v1/accounts/{accountId}/gmb-media",
 		"positionals": [
@@ -4933,7 +4933,7 @@ export const generatedCommands: GeneratedCommand[] = [
 		"group": "google-business-profile",
 		"action": "list-google-business-place-actions",
 		"summary": "List Google Business Place Actions",
-		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location.",
+		"description": "Use a PostZen account ID for a connected Google Business Profile location within your API key’s scope.",
 		"method": "GET",
 		"pathTemplate": "/v1/accounts/{accountId}/gmb-place-actions",
 		"positionals": [
@@ -5024,7 +5024,7 @@ export const generatedCommands: GeneratedCommand[] = [
 		"group": "google-business-profile",
 		"action": "list-inbox-reviews",
 		"summary": "List Inbox Reviews",
-		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location.",
+		"description": "List reviews for connected Google Business Profile locations accessible to your API key.",
 		"method": "GET",
 		"pathTemplate": "/v1/inbox/reviews",
 		"positionals": [],
@@ -5145,7 +5145,7 @@ export const generatedCommands: GeneratedCommand[] = [
 		"group": "google-business-profile",
 		"action": "reply-to-google-business-review",
 		"summary": "Reply To Google Business Review",
-		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location. Confirm changes with the business owner before submitting.",
+		"description": "Use a PostZen account ID for a connected Google Business Profile location within your API key’s scope. Confirm changes with the business owner before submitting.",
 		"method": "POST",
 		"pathTemplate": "/v1/accounts/{accountId}/gmb-reviews/{reviewId}/reply",
 		"positionals": [
@@ -5185,7 +5185,7 @@ export const generatedCommands: GeneratedCommand[] = [
 		"group": "google-business-profile",
 		"action": "reply-to-inbox-review",
 		"summary": "Reply To Inbox Review",
-		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location. Confirm changes with the business owner before submitting.",
+		"description": "Use a PostZen account ID for a connected Google Business Profile location within your API key’s scope. Confirm changes with the business owner before submitting.",
 		"method": "POST",
 		"pathTemplate": "/v1/inbox/reviews/{reviewId}/reply",
 		"positionals": [
@@ -5228,7 +5228,7 @@ export const generatedCommands: GeneratedCommand[] = [
 		"group": "google-business-profile",
 		"action": "search-google-business-locations",
 		"summary": "Search Google Business Locations",
-		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location. Confirm changes with the business owner before submitting.",
+		"description": "Use a PostZen account ID for a connected Google Business Profile location within your API key’s scope. Confirm changes with the business owner before submitting.",
 		"method": "POST",
 		"pathTemplate": "/v1/accounts/{accountId}/gmb-locations/search",
 		"positionals": [
@@ -5296,7 +5296,7 @@ export const generatedCommands: GeneratedCommand[] = [
 		"group": "google-business-profile",
 		"action": "select-google-business-location",
 		"summary": "Select Google Business Location",
-		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location. Confirm changes with the business owner before submitting.",
+		"description": "Connect the locations selected by the user after Google consent. The pending data token can only be used once.",
 		"method": "POST",
 		"pathTemplate": "/v1/connect/googlebusiness/select-location",
 		"positionals": [],
@@ -5385,7 +5385,7 @@ export const generatedCommands: GeneratedCommand[] = [
 		"group": "google-business-profile",
 		"action": "start-google-business-verification",
 		"summary": "Start Google Business Verification",
-		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location. Confirm changes with the business owner before submitting.",
+		"description": "Use a PostZen account ID for a connected Google Business Profile location within your API key’s scope. Confirm changes with the business owner before submitting.",
 		"method": "POST",
 		"pathTemplate": "/v1/accounts/{accountId}/gmb-verifications",
 		"positionals": [
@@ -5486,7 +5486,7 @@ export const generatedCommands: GeneratedCommand[] = [
 		"group": "google-business-profile",
 		"action": "update-gmb-location",
 		"summary": "Update Google Business Profile Location",
-		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location. Confirm changes with the business owner before submitting.",
+		"description": "Use a PostZen account ID for a connected Google Business Profile location within your API key’s scope. Confirm changes with the business owner before submitting. Requires an API key with access to all profiles.",
 		"method": "PUT",
 		"pathTemplate": "/v1/accounts/{accountId}/gmb-locations",
 		"positionals": [
@@ -5529,7 +5529,7 @@ export const generatedCommands: GeneratedCommand[] = [
 		"group": "google-business-profile",
 		"action": "update-google-business-attributes",
 		"summary": "Update Google Business Attributes",
-		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location. Confirm changes with the business owner before submitting.",
+		"description": "Use a PostZen account ID for a connected Google Business Profile location within your API key’s scope. Confirm changes with the business owner before submitting.",
 		"method": "PUT",
 		"pathTemplate": "/v1/accounts/{accountId}/gmb-attributes",
 		"positionals": [
@@ -5638,7 +5638,7 @@ export const generatedCommands: GeneratedCommand[] = [
 		"group": "google-business-profile",
 		"action": "update-google-business-food-menus",
 		"summary": "Update Google Business Food Menus",
-		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location. Confirm changes with the business owner before submitting.",
+		"description": "Use a PostZen account ID for a connected Google Business Profile location within your API key’s scope. Confirm changes with the business owner before submitting.",
 		"method": "PUT",
 		"pathTemplate": "/v1/accounts/{accountId}/gmb-food-menus",
 		"positionals": [
@@ -5785,7 +5785,7 @@ export const generatedCommands: GeneratedCommand[] = [
 		"group": "google-business-profile",
 		"action": "update-google-business-location-details",
 		"summary": "Update Google Business Location Details",
-		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location. Confirm changes with the business owner before submitting.",
+		"description": "Use a PostZen account ID for a connected Google Business Profile location within your API key’s scope. Confirm changes with the business owner before submitting.",
 		"method": "PUT",
 		"pathTemplate": "/v1/accounts/{accountId}/gmb-location-details",
 		"positionals": [
@@ -6264,7 +6264,7 @@ export const generatedCommands: GeneratedCommand[] = [
 		"group": "google-business-profile",
 		"action": "update-google-business-place-action",
 		"summary": "Update Google Business Place Action",
-		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location. Confirm changes with the business owner before submitting.",
+		"description": "Use a PostZen account ID for a connected Google Business Profile location within your API key’s scope. Confirm changes with the business owner before submitting.",
 		"method": "PATCH",
 		"pathTemplate": "/v1/accounts/{accountId}/gmb-place-actions",
 		"positionals": [
@@ -6582,7 +6582,7 @@ export const generatedCommands: GeneratedCommand[] = [
 		"group": "google-business-profile",
 		"action": "update-google-business-services",
 		"summary": "Update Google Business Services",
-		"description": "Requires the configured Google project owner. Use a PostZen account ID for the connected location. Confirm changes with the business owner before submitting.",
+		"description": "Use a PostZen account ID for a connected Google Business Profile location within your API key’s scope. Confirm changes with the business owner before submitting.",
 		"method": "PUT",
 		"pathTemplate": "/v1/accounts/{accountId}/gmb-services",
 		"positionals": [
