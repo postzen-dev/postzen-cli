@@ -7,6 +7,148 @@ export const apiVersion = "1.0.0";
 
 export const generatedCommands: GeneratedCommand[] = [
 	{
+		"name": "account-groups:create-account-group",
+		"group": "account-groups",
+		"action": "create-account-group",
+		"summary": "Create an account group",
+		"description": "Save a named set of accounts without posting. A read-write key must have access to every account. A duplicate name returns 409.",
+		"method": "POST",
+		"pathTemplate": "/v1/account-groups",
+		"positionals": [],
+		"flags": [
+			{
+				"name": "name",
+				"in": "body",
+				"required": true,
+				"schema": {
+					"type": "string",
+					"minLength": 1,
+					"maxLength": 60,
+					"description": "Unique per user after trimming surrounding whitespace."
+				},
+				"description": "Unique per user after trimming surrounding whitespace."
+			},
+			{
+				"name": "accountIds",
+				"in": "body",
+				"required": true,
+				"schema": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					},
+					"minItems": 1,
+					"maxItems": 8192,
+					"description": "Social account IDs from listAccounts. Duplicates are removed in selection order. Accounts can span profiles."
+				},
+				"description": "Social account IDs from listAccounts. Duplicates are removed in selection order. Accounts can span profiles."
+			},
+			{
+				"name": "profileId",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "string",
+					"deprecated": true,
+					"description": "Ignored. Membership determines profile access."
+				},
+				"description": "Ignored. Membership determines profile access."
+			}
+		],
+		"bodyMode": "flat",
+		"bodyKeys": [
+			"name",
+			"accountIds",
+			"profileId"
+		]
+	},
+	{
+		"name": "account-groups:delete-account-group",
+		"group": "account-groups",
+		"action": "delete-account-group",
+		"summary": "Delete an account group",
+		"description": "Remove a saved selection without disconnecting accounts or changing posts. Requires write access to all members.",
+		"method": "DELETE",
+		"pathTemplate": "/v1/account-groups/{groupId}",
+		"positionals": [
+			{
+				"name": "groupId",
+				"description": "Account group ID from listAccountGroups.",
+				"schema": {
+					"type": "string"
+				}
+			}
+		],
+		"flags": [],
+		"bodyMode": null,
+		"bodyKeys": []
+	},
+	{
+		"name": "account-groups:list-account-groups",
+		"group": "account-groups",
+		"action": "list-account-groups",
+		"summary": "List account groups",
+		"description": "Returns saved groups available to this key. A profile-scoped key sees a group only when it covers every member. To publish to a group, match accountIds to listAccounts and pass each platform and accountId in the platforms array of createPost.",
+		"method": "GET",
+		"pathTemplate": "/v1/account-groups",
+		"positionals": [],
+		"flags": [],
+		"bodyMode": null,
+		"bodyKeys": []
+	},
+	{
+		"name": "account-groups:update-account-group",
+		"group": "account-groups",
+		"action": "update-account-group",
+		"summary": "Update an account group",
+		"description": "Rename a group, replace the entire account list, or both. Omitted fields are preserved. Requires write access to all current and proposed accounts.",
+		"method": "PUT",
+		"pathTemplate": "/v1/account-groups/{groupId}",
+		"positionals": [
+			{
+				"name": "groupId",
+				"description": "Account group ID from listAccountGroups.",
+				"schema": {
+					"type": "string"
+				}
+			}
+		],
+		"flags": [
+			{
+				"name": "name",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "string",
+					"minLength": 1,
+					"maxLength": 60,
+					"description": "Unique per user after trimming surrounding whitespace."
+				},
+				"description": "Unique per user after trimming surrounding whitespace."
+			},
+			{
+				"name": "accountIds",
+				"in": "body",
+				"required": false,
+				"schema": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					},
+					"minItems": 1,
+					"maxItems": 8192,
+					"description": "Social account IDs from listAccounts. Duplicates are removed in selection order. Accounts can span profiles."
+				},
+				"description": "Social account IDs from listAccounts. Duplicates are removed in selection order. Accounts can span profiles."
+			}
+		],
+		"bodyMode": "flat",
+		"bodyKeys": [
+			"name",
+			"accountIds"
+		]
+	},
+	{
 		"name": "accounts:create-pinterest-board",
 		"group": "accounts",
 		"action": "create-pinterest-board",
