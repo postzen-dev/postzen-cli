@@ -2697,6 +2697,19 @@ export const generatedCommands: GeneratedCommand[] = [
 		],
 		"flags": [
 			{
+				"name": "instagramLogin",
+				"in": "query",
+				"required": false,
+				"schema": {
+					"type": "string",
+					"enum": [
+						"instagram",
+						"unified"
+					]
+				},
+				"description": "Instagram only. Choose `instagram` for direct Instagram Login or `unified` for Unified Login with a Meta business portfolio. Omit to keep the existing login on reauthorization or use direct Instagram Login for new accounts. A new Unified Login connects all selected accounts. With accountId, only the matching account is updated. Returns 503 if Unified Login is unavailable."
+			},
+			{
 				"name": "profileId",
 				"in": "query",
 				"required": false,
